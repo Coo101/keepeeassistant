@@ -47,6 +47,10 @@ pillow==13.0.0
     # via
     #   pdfplumber
     #   weasyprint
+psycopg==3.3.9
+    # via campmealplanner
+psycopg-binary==3.3.9 ; implementation_name != 'pypy'
+    # via psycopg
 pycparser==3.12 ; implementation_name != 'PyPy'
     # via cffi
 pydyf==0.13.0
@@ -65,8 +69,12 @@ tinycss2==1.5.1
     #   weasyprint
 tinyhtml5==2.1.0
     # via weasyprint
+typing-extensions==4.16.0 ; python_full_version < '3.13'
+    # via psycopg
 tzdata==2026.6 ; sys_platform == 'win32'
-    # via django
+    # via
+    #   django
+    #   psycopg
 weasyprint==70.0
     # via campmealplanner
 webencodings==0.6.1

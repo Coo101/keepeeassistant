@@ -1,6 +1,7 @@
 """pyproject.toml is the one place for dependencies; the requirements files are
 generated from it for Docker and CI (see README)."""
 
+import re
 import tomllib
 from pathlib import Path
 
@@ -11,7 +12,11 @@ PYPROJECT = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 
 
 def _pins(lines: list[str]) -> set[str]:
-    return {line.split(";")[0].strip().lower() for line in lines}
+    """Pins without markers or extras: psycopg[binary]==3.3.9 is exported as
+    psycopg==3.3.9 plus its psycopg-binary line."""
+    return {
+        re.sub(r"\[.*?\]", "", line.split(";")[0]).strip().lower() for line in lines
+    }
 
 
 @pytest.mark.parametrize(
