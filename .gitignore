@@ -20,3 +20,6 @@ media/
 id_*
 *.pem
 *.key
+
+# Brainstorming mockups (visual companion)
+.superpowers/

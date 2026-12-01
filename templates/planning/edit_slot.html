@@ -10,7 +10,7 @@
 {% include "camps/_example_note.html" %}
 <div class="row g-4">
   <div class="col-lg-5">
-    <div class="card shadow-sm">
+    <div class="card">
       <div class="card-body">
         <form method="post">
           {% csrf_token %}
@@ -29,7 +29,7 @@
       <span class="text-body-secondary fw-normal">× {{ scaled.scale|floatformat:2 }}</span></h2>
     <p class="text-body-secondary mb-2">{{ recipe.name }} — {% blocktranslate with children=recipe.base_children teens=recipe.base_teens portions=recipe.base_portions %}base: {{ children }} children + {{ teens }} teens = {{ portions }} portions{% endblocktranslate %}
       · <a class="icon-link" href="{% url 'recipe_detail' recipe.pk %}">{% translate "recipe page" %} <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
-    <div class="card shadow-sm mb-4">
+    <div class="card mb-4">
       <div class="table-responsive">
         <table class="table table-sm align-middle mb-0">
           <thead><tr><th scope="col">{% translate "Ingredient" %}</th><th scope="col" class="text-end">{% translate "Quantity" %}</th></tr></thead>
@@ -46,7 +46,7 @@
     </div>
     {% if recipe.steps.all %}
     <h2 class="h5">{% translate "Steps" %} <span class="text-body-secondary fw-normal">{% blocktranslate with minutes=recipe.total_duration_minutes %}{{ minutes }} min total{% endblocktranslate %}</span></h2>
-    <div class="card shadow-sm">
+    <div class="card">
       <div class="card-body">
         <ol class="mb-0">
           {% for step in recipe.steps.all %}

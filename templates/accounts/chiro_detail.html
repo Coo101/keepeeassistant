@@ -7,7 +7,7 @@
 {% url 'chiro_stock' chiro.pk as stock_url %}{% translate "Stock: kitchen utilities and food" as stock_label %}
 {% include "components/page_header.html" with title=chiro.name action_url=stock_url action_label=stock_label action_icon="box-seam" action_style="outline" %}
 
-<div class="card shadow-sm">
+<div class="card">
   <div class="card-header"><h2 class="h5 mb-0">{% translate "Members" %}</h2></div>
   <div class="table-responsive">
     <table class="table table-sm mb-0 align-middle">
@@ -45,7 +45,7 @@
     {% include "components/form_errors.html" with form=form %}
     <form method="post">
       {% csrf_token %}
-      <div class="card shadow-sm">
+      <div class="card">
         <div class="card-header"><h2 class="h5 mb-0">{% translate "Invite someone" %}</h2></div>
         <div class="card-body">
           {% for field in form %}{% if field.is_hidden %}{{ field }}{% else %}{{ field|as_crispy_field }}{% endif %}{% endfor %}
@@ -59,7 +59,7 @@
 
   {% if invitations %}
   <div class="col-lg-6">
-    <div class="card shadow-sm">
+    <div class="card">
       <div class="card-header"><h2 class="h5 mb-0">{% translate "Open invitations" %}</h2></div>
       <ul class="list-group list-group-flush">
         {% for invitation, link in invitations %}
