@@ -1,4 +1,19 @@
 services:
+  db:
+    # The official Debian image: its default collation (en_US.utf8) sorts lists the
+    # way people expect. Same major version in CI and on the server (D22).
+    image: postgres:18
+    # POSTGRES_DB, POSTGRES_USER and POSTGRES_PASSWORD come from .env.
+    env_file:
+      - .env
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      retries: 10
+    restart: unless-stopped
+
   web:
     build: .
     ports:
@@ -9,9 +24,16 @@ services:
     environment:
       # Overrides env_file: never inherit a developer's DJANGO_DEBUG=1.
       DJANGO_DEBUG: "0"
+      # Only compose sets this, so local runs outside Docker stay on SQLite.
+      POSTGRES_HOST: db
+    depends_on:
+      db:
+        condition: service_healthy
     volumes:
+      # Uploaded bills (media/).
       - campdata:/data
     restart: unless-stopped
 
 volumes:
+  pgdata:
   campdata:
