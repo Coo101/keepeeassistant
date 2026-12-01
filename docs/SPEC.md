@@ -76,7 +76,8 @@ Across stages: [accounts](spec/accounts.md) (who sees what) and
 
 ## Tech stack
 
-Python 3.12+ (the Docker image uses 3.13), Django 5.2, SQLite in WAL mode, Django
+Python 3.12+ (the Docker image uses 3.13), Django 5.2, PostgreSQL 18 in production and CI
+(psycopg 3) and SQLite in WAL mode for local development (D22), Django
 templates (server-rendered, no build step), Bootstrap 5.3, Bootstrap Icons and HTMX
 vendored in `static/vendor/` with `django-htmx` and crispy-forms
 (`crispy-bootstrap5`), WeasyPrint for PDFs (print-friendly HTML when its libraries
@@ -134,7 +135,8 @@ area files. New ones continue from D25 (D22 is the PostgreSQL design's).
   the financial report export to **PDF**.
 - **D8**: Framework is **Django**.
 - **D9**: **SQLite stays**, in WAL mode so the web workers and the bill reader can
-  share it. Revisit if it ever gets slow or needs several servers.
+  share it. Revisit if it ever gets slow or needs several servers. Replaced by D22
+  (2026-11-20).
 - **D11**: **Recipes and ingredients are shared** between all Chiros; camps, stock,
   pantry and bills belong to one Chiro.
 - **D15** (2026-11-05): **UI on Bootstrap and HTMX**, per `docs/ui-guidelines.md`.
@@ -149,6 +151,10 @@ area files. New ones continue from D25 (D22 is the PostgreSQL design's).
 - **D20** (2026-11-17): **The shopping page's trip lists work equally on a phone and
   a PC**, an exception to D19, because they're read at the Collect&Go pickup. The day
   picker, the warnings, the budget and the stock pages stay PC-first.
+- **D22** (2026-11-20): **PostgreSQL in production and CI, SQLite for local
+  development**, so several people can edit at once and row locks mean something.
+  Settings use PostgreSQL when `POSTGRES_HOST` is set and refuse to start in
+  production without it. Replaces D9.
 - **D23** (2026-12-01): **A calm Chiro theme.** A white header, red only as an accent
   (brand icon, title rule, active camp tab), PT Sans and PT Sans Narrow vendored, soft
   navy-grey text on a near-white page, per `docs/DESIGN.md` v2. It adds to D17, which

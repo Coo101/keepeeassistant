@@ -1,5 +1,6 @@
 # CI/CD for KeePeeAssistant (GitHub Actions).
-#   test         — every push and PR: ruff, black, Django checks, pytest
+#   test         — every push and PR: ruff, black, Django checks, pytest, on PostgreSQL 18
+#                  (a service container, the same major version as production: D22)
 #   branch-guard — PRs only: a PR into main must come from dev
 #   build        — pushes to main: build the linux/arm64 image on an ARM runner, check it
 #                  renders a PDF, push it to GHCR as :<sha> and :latest
@@ -26,10 +27,26 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: ci-only-not-a-secret
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     env:
       # No secrets in CI: debug mode is the only way settings start without a key.
       DJANGO_DEBUG: "1"
       DJANGO_DATA_DIR: /tmp/data
+      # The tests run on PostgreSQL, like production; locally they run on SQLite.
+      POSTGRES_HOST: localhost
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ci-only-not-a-secret
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 

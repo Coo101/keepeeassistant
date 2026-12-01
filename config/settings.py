@@ -24,7 +24,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Secrets/config from .env (git-ignored); real env vars take precedence.
 load_dotenv(BASE_DIR / ".env")
 
-# Where the SQLite database lives; a Docker volume mounts over this.
+# Where the SQLite database (local development) and uploaded files live; a Docker
+# volume mounts over this.
 DATA_DIR = Path(os.environ.get("DJANGO_DATA_DIR", BASE_DIR))
 
 
@@ -131,18 +132,52 @@ MESSAGE_TAGS = {message_constants.ERROR: "danger"}
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": DATA_DIR / "db.sqlite3",
-        # Several gunicorn workers and the bill reader write at the same time.
-        "OPTIONS": {
-            "timeout": 20,
-            "transaction_mode": "IMMEDIATE",
-            "init_command": "PRAGMA journal_mode=WAL;",
-        },
+# PostgreSQL in production and CI, SQLite for local development (D22). Compose and
+# CI set POSTGRES_HOST; it never goes in .env, so local runs stay on SQLite. The
+# other POSTGRES_* names are the official Postgres image's, so one .env feeds both
+# containers. An empty value counts as unset.
+POSTGRES_HOST = os.environ.get("POSTGRES_HOST", "").strip()
+if POSTGRES_HOST:
+    _postgres = {
+        name: os.environ.get(name, "").strip()
+        for name in ("POSTGRES_DB", "POSTGRES_USER", "POSTGRES_PASSWORD")
     }
-}
+    _missing = [name for name, value in _postgres.items() if not value]
+    if _missing:
+        raise ImproperlyConfigured(
+            f"POSTGRES_HOST is set but {', '.join(_missing)} is not. Set it in .env "
+            "(see .env.example)."
+        )
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.postgresql",
+            "HOST": POSTGRES_HOST,
+            "PORT": os.environ.get("POSTGRES_PORT", "").strip() or "5432",
+            "NAME": _postgres["POSTGRES_DB"],
+            "USER": _postgres["POSTGRES_USER"],
+            "PASSWORD": _postgres["POSTGRES_PASSWORD"],
+            "CONN_MAX_AGE": 60,
+            "CONN_HEALTH_CHECKS": True,
+        }
+    }
+elif not DEBUG:
+    raise ImproperlyConfigured(
+        "POSTGRES_HOST is not set: production runs on PostgreSQL (D22). "
+        "Debug mode uses SQLite."
+    )
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": DATA_DIR / "db.sqlite3",
+            # Several gunicorn workers and the bill reader write at the same time.
+            "OPTIONS": {
+                "timeout": 20,
+                "transaction_mode": "IMMEDIATE",
+                "init_command": "PRAGMA journal_mode=WAL;",
+            },
+        }
+    }
 
 
 # Password validation
