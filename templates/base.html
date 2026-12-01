@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
   <title>{% block title %}{% translate "Camp Meal Planner" %}{% endblock %}</title>
+  <link rel="preload" href="{% static 'vendor/pt-sans/pt-sans-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'vendor/pt-sans/pt-sans-narrow-latin-700-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
   <link rel="stylesheet" href="{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}">
   <link rel="stylesheet" href="{% asset 'css/app.css' %}">
 </head>
-<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' class="d-flex flex-column min-vh-100">
 {% url 'camp_list' as camps_url %}{% url 'recipe_list' as recipes_url %}{% url 'ingredient_list' as ingredients_url %}
-<nav class="navbar navbar-expand-lg navbar-chiro" data-bs-theme="dark">
+<nav class="navbar navbar-expand-lg site-header">
   <div class="container">
-    <a class="navbar-brand" href="{% url 'home' %}"><i class="bi bi-egg-fried me-2" aria-hidden="true"></i>{% translate "Camp Meal Planner" %}</a>
+    <a class="navbar-brand" href="{% url 'home' %}"><i class="bi bi-egg-fried brand-icon me-2" aria-hidden="true"></i>{% translate "Camp Meal Planner" %}</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="{% translate 'Menu' %}">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -51,9 +54,12 @@
     </div>
   </div>
 </nav>
-<main class="container py-4">
-  {% include "components/messages.html" %}
-  {% block content %}{% endblock %}
+<main class="py-4 flex-fill">
+  <div class="container">
+    {% include "components/messages.html" %}
+    {% block content %}{% endblock %}
+  </div>
+  {% block bands %}{% endblock %}
 </main>
 {% include "components/footer.html" %}
 <script src="{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}"></script>

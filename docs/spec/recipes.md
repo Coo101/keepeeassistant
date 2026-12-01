@@ -11,7 +11,7 @@ every Chiro plans from. Recipes and ingredients are shared between all Chiros (D
 - **Ingredient**
   - `name` (unique), `unit` (piece / kg / liter, fixed set, no conversions). Both
     fixed after creation, except for staff in the admin.
-  - `category`: produce / dairy / meat / bakery / dry goods / other.
+  - `category`: produce / dairy / meat / bakery / dry goods / drinks / other.
   - `shop`: Van Zon / Colruyt / bakker / beenhouwer. Lists are split per shop.
   - `product_details`: free text describing the product the price is for.
   - `tags`: what it contains (gluten, lactose, nuts, egg, soy, fish, meat, pork,

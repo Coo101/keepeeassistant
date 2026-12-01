@@ -554,3 +554,67 @@ def test_camp_form_scripts_are_versioned() -> None:
     text = (TEMPLATES / "camps" / "camp_form.html").read_text(encoding="utf-8")
     assert "{% static 'js/" not in text
     assert re.search(r"\{% asset 'js/headcount\.js' %\}", text)
+
+
+@pytest.mark.django_db
+def test_camp_nav_is_underlined_tabs() -> None:
+    camp = make_camp()
+    html = member_client(camp).get(reverse("planner", args=[camp.pk])).content.decode()
+    nav = re.search(r'<nav class="mb-4" aria-label="Camp">(.*?)</nav>', html, re.S)
+    assert nav is not None
+    assert 'class="nav nav-underline' in nav.group(1)
+    assert "nav-pills" not in nav.group(1)
+    app_css = (ROOT / "static" / "css" / "app.css").read_text(encoding="utf-8")
+    rule = re.search(r"\.nav-underline \.nav-link\.active \{([^}]*)\}", app_css)
+    assert rule is not None
+    assert "var(--chiro-red)" in rule.group(1)
+
+
+def test_cards_have_no_shadow() -> None:
+    """Calm theme: cards sit on the page with a hairline border, not a shadow."""
+    with_shadow = [
+        str(path.relative_to(TEMPLATES))
+        for path in TEMPLATES.rglob("*.html")
+        if re.search(r'class="card[^"]*shadow-sm', path.read_text(encoding="utf-8"))
+    ]
+    assert with_shadow == []
+
+
+def test_quiet_surfaces() -> None:
+    app_css = (ROOT / "static" / "css" / "app.css").read_text(encoding="utf-8")
+    card = re.search(r"\n\.card \{([^}]*)\}", app_css)
+    assert card is not None
+    assert "--bs-card-border-color: var(--line);" in card.group(1)
+    assert "--bs-card-cap-bg: var(--surface);" in card.group(1)
+    assert "--bs-card-title-color: var(--chiro-navy);" in card.group(1)
+    head = re.search(r"\.table > thead > tr > th \{([^}]*)\}", app_css)
+    assert head is not None
+    assert "--bs-table-bg: var(--chiro-paper);" in head.group(1)
+    assert "--bs-table-color: var(--muted);" in head.group(1)
+    group = re.search(r"\n\.list-group \{([^}]*)\}", app_css)
+    assert group is not None
+    assert "--bs-list-group-active-bg: var(--chiro-navy-soft);" in group.group(1)
+    assert "--bs-list-group-active-color: var(--chiro-navy);" in group.group(1)
+
+
+@pytest.mark.django_db
+def test_home_has_a_feature_band() -> None:
+    Post.objects.create(title="Nieuwe recepten", slug="nieuw", body="x")
+    html = Client().get(reverse("home")).content.decode()
+    band = re.search(r'<section class="band band-sand">(.*?)</section>', html, re.S)
+    assert band is not None
+    assert band.group(1).count('class="card ') == 4
+    for icon in ("bi-book", "bi-calendar3", "bi-cart", "bi-receipt"):
+        assert f'class="bi {icon}' in band.group(1)
+    assert band.group(1).count('aria-hidden="true"') == 4
+    assert html.count("<h1") == 1
+    assert 'class="home-title' in html
+    assert html.index("page-rule") < html.index('class="band band-sand"')
+    assert html.index('class="band band-sand"') < html.index("Nieuwe recepten")
+
+
+@pytest.mark.django_db
+def test_other_pages_have_no_band() -> None:
+    html = account_client().get(reverse("camp_list")).content.decode()
+    assert 'class="band' not in html
+    assert re.search(r'<main class="[^"]*">\s*<div class="container">', html)

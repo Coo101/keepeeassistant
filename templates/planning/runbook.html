@@ -23,42 +23,42 @@
   <h2 class="h4">{% translate "Info" %}</h2>
   <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 mb-3">
     <div class="col">
-      <div class="card h-100 shadow-sm"><div class="card-body">
+      <div class="card h-100"><div class="card-body">
         <h3 class="h6">{% translate "Cook team" %}</h3>
         {% if camp.cook_team %}<p class="prewrap">{{ camp.cook_team }}</p>
         {% else %}<span class="text-body-secondary">{% url 'camp_edit' camp.pk as edit_url %}{% blocktranslate %}Fill it in under the <a href="{{ edit_url }}">camp settings</a>.{% endblocktranslate %}</span>{% endif %}
       </div></div>
     </div>
     <div class="col">
-      <div class="card h-100 shadow-sm"><div class="card-body">
+      <div class="card h-100"><div class="card-body">
         <h3 class="h6">{% translate "Location" %}</h3>
         {% if camp.location %}<p class="prewrap">{{ camp.location }}</p>
         {% else %}<span class="text-body-secondary">—</span>{% endif %}
       </div></div>
     </div>
     <div class="col">
-      <div class="card h-100 shadow-sm"><div class="card-body">
+      <div class="card h-100"><div class="card-body">
         <h3 class="h6">{% translate "Contact for the leaders" %}</h3>
         {% if camp.contact_leader %}<p class="prewrap">{{ camp.contact_leader }}</p>
         {% else %}<span class="text-body-secondary">—</span>{% endif %}
       </div></div>
     </div>
     <div class="col">
-      <div class="card h-100 shadow-sm"><div class="card-body">
+      <div class="card h-100"><div class="card-body">
         <h3 class="h6">{% translate "Contact for the rental" %}</h3>
         {% if camp.contact_rental %}<p class="prewrap">{{ camp.contact_rental }}</p>
         {% else %}<span class="text-body-secondary">—</span>{% endif %}
       </div></div>
     </div>
     <div class="col">
-      <div class="card h-100 shadow-sm"><div class="card-body">
+      <div class="card h-100"><div class="card-body">
         <h3 class="h6">{% translate "Bakery" %}</h3>
         {% if camp.bakery %}<p class="prewrap">{{ camp.bakery }}</p>
         {% else %}<span class="text-body-secondary">—</span>{% endif %}
       </div></div>
     </div>
     <div class="col">
-      <div class="card h-100 shadow-sm"><div class="card-body">
+      <div class="card h-100"><div class="card-body">
         <h3 class="h6">{% translate "Meal times" %}</h3>
         <table class="table table-sm mb-0">
           <tbody>
@@ -72,7 +72,7 @@
     </div>
     {% with groups=camp.groups.all %}{% if groups %}
     <div class="col">
-      <div class="card h-100 shadow-sm"><div class="card-body">
+      <div class="card h-100"><div class="card-body">
         <h3 class="h6">{% translate "Headcount per group" %}</h3>
         <table class="table table-sm mb-0">
           <tbody>
@@ -84,7 +84,7 @@
     {% endif %}{% endwith %}
     {% if camp.general_notes %}
     <div class="col">
-      <div class="card h-100 shadow-sm"><div class="card-body">
+      <div class="card h-100"><div class="card-body">
         <h3 class="h6">{% translate "General info" %}</h3>
         <p class="prewrap">{{ camp.general_notes }}</p>
       </div></div>

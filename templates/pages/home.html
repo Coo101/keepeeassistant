@@ -4,7 +4,7 @@
 {% block content %}
 <section class="py-4">
   <div class="col-lg-8">
-    <h1>{% translate "Feed your whole camp, without the spreadsheet" %}</h1>
+    <h1 class="home-title">{% translate "Feed your whole camp, without the spreadsheet" %}</h1>
     <hr class="page-rule mt-2 mb-3">
     <p class="lead">{% translate "Plan every meal, scale recipes to your headcount, get a shopping list per trip, and compare what you paid with your budget." %}</p>
     <div class="d-flex flex-wrap gap-2 mb-3">
@@ -18,23 +18,32 @@
     {% if not user.is_authenticated %}<p class="text-body-secondary">{% url 'join_request' as join_url %}{% blocktranslate %}Camp Meal Planner is by invitation for now. <a href="{{ join_url }}">Request access.</a>{% endblocktranslate %}</p>{% endif %}
   </div>
 </section>
+{% endblock %}
 
-<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 mb-4">
-  <div class="col"><div class="card h-100"><div class="card-body"><h2 class="h5">{% translate "Shared recipes" %}</h2><p class="mb-0">{% translate "Reuse recipes from other Chiros and save your own version. Quantities scale to your camp, with under-12s counted as 0.7 portion." %}</p></div></div></div>
-  <div class="col"><div class="card h-100"><div class="card-body"><h2 class="h5">{% translate "Menu plan" %}</h2><p class="mb-0">{% translate "Fill a grid of days and meals. Each slot only offers recipes that fit, and a draaiboek for the kookploeg comes with it." %}</p></div></div></div>
-  <div class="col"><div class="card h-100"><div class="card-body"><h2 class="h5">{% translate "Shopping lists" %}</h2><p class="mb-0">{% translate "Choose your shopping days and get one list per trip and per shop. Days that no trip covers are flagged." %}</p></div></div></div>
-  <div class="col"><div class="card h-100"><div class="card-body"><h2 class="h5">{% translate "Budget and bills" %}</h2><p class="mb-0">{% translate "Estimate from the latest prices, then upload your bills to see what you really paid." %}</p></div></div></div>
-</div>
-
-{% if posts %}
-<h2>{% translate "News" %}</h2>
-{% for post in posts %}
-<div class="card mb-2">
-  <div class="card-body">
-    <h3 class="h5 mb-1"><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h3>
-    <p class="text-body-secondary small mb-0">{{ post.published_at|short_date:"year" }}</p>
+{% block bands %}
+<section class="band band-sand">
+  <div class="container">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3">
+      <div class="col"><div class="card h-100"><div class="card-body"><i class="bi bi-book fs-3 text-primary d-block mb-2" aria-hidden="true"></i><h2 class="h5">{% translate "Shared recipes" %}</h2><p class="mb-0">{% translate "Reuse recipes from other Chiros and save your own version. Quantities scale to your camp, with under-12s counted as 0.7 portion." %}</p></div></div></div>
+      <div class="col"><div class="card h-100"><div class="card-body"><i class="bi bi-calendar3 fs-3 text-primary d-block mb-2" aria-hidden="true"></i><h2 class="h5">{% translate "Menu plan" %}</h2><p class="mb-0">{% translate "Fill a grid of days and meals. Each slot only offers recipes that fit, and a draaiboek for the kookploeg comes with it." %}</p></div></div></div>
+      <div class="col"><div class="card h-100"><div class="card-body"><i class="bi bi-cart fs-3 text-primary d-block mb-2" aria-hidden="true"></i><h2 class="h5">{% translate "Shopping lists" %}</h2><p class="mb-0">{% translate "Choose your shopping days and get one list per trip and per shop. Days that no trip covers are flagged." %}</p></div></div></div>
+      <div class="col"><div class="card h-100"><div class="card-body"><i class="bi bi-receipt fs-3 text-primary d-block mb-2" aria-hidden="true"></i><h2 class="h5">{% translate "Budget and bills" %}</h2><p class="mb-0">{% translate "Estimate from the latest prices, then upload your bills to see what you really paid." %}</p></div></div></div>
+    </div>
   </div>
-</div>
-{% endfor %}
+</section>
+{% if posts %}
+<section class="band">
+  <div class="container">
+    <h2>{% translate "News" %}</h2>
+    {% for post in posts %}
+    <div class="card mb-2">
+      <div class="card-body">
+        <h3 class="h5 mb-1"><a href="{% url 'post_detail' post.slug %}">{{ post.title }}</a></h3>
+        <p class="text-body-secondary small mb-0">{{ post.published_at|short_date:"year" }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 {% endif %}
 {% endblock %}

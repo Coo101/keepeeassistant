@@ -29,6 +29,27 @@ admin.
 - [ ] Set an author on the existing recipes that should have one; recipes without an
       author can only be changed by staff
 
+### 1a. PostgreSQL in production: building
+
+Production runs on PostgreSQL (D22); the code is on `fix/prod-postgres-db`. Then the
+server, backups and the data move, which are yours (details per item in the plan).
+
+- Design: `docs/superpowers/specs/2026-11-19-postgres-production-design.md`
+- Plan: `docs/superpowers/plans/2026-11-20-postgres-production.md`
+- [x] Code: settings, compose, `count_rows`, tests on PostgreSQL in CI (plan Tasks 1–4)
+- [x] Rehearse the data move on a copy of the local database (plan Task 5,
+      2026-12-01): 1845 objects loaded, `count_rows` identical, a new row gets a fresh
+      ID, the main pages render. No rows needed fixing. On Windows, run `dumpdata`
+      with `PYTHONUTF8=1` (otherwise "≈" in a recipe breaks the export), and use
+      `POSTGRES_HOST=127.0.0.1` rather than `localhost` (which waits for IPv6 first)
+- [ ] Server and backups, with Ansible in the homelab repo, in the same playbook run as
+      step 2's proxy settings (plan Task 7): the Postgres image with pgBackRest, the
+      server `.env`, the `db` service, the stanza, backup timers, the read-only backup
+      user, the daily pull, a restore test. Live before `dev` is merged into `main`:
+      the app refuses to start without `POSTGRES_HOST`.
+- [ ] Move the data into production after step 1 (plan Task 8): `dumpdata`,
+      `loaddata`, `count_rows` on both sides, `media/`, a first full backup.
+
 ### 2. First deploy to the production server: to do (manual)
 
 Production moved from the homelab (Gitea) to GitHub and a Hetzner server. The server
@@ -39,16 +60,14 @@ side (compose, `.env`, Caddy, `deploy-app`) is in the homelab repo, `hetzner-pro
 - [ ] Set the proxy settings on the server: run `playbooks/hetzner_prod.yml` in the
       homelab repo, which writes the `.env` (`DJANGO_SECURE_COOKIES`,
       `DJANGO_BEHIND_TLS_PROXY`, `DJANGO_CLIENT_IP_HEADER=HTTP_X_REAL_IP`) and the
-      Caddyfile (trusts `CF-Connecting-IP` only from Cloudflare, sets `X-Real-IP`)
+      Caddyfile (trusts `CF-Connecting-IP` only from Cloudflare, sets `X-Real-IP`).
+      Same playbook run as step 1a's server items
 - [ ] Create `main` on GitHub from `dev` and merge `dev` into it: this runs the first
       build and deploy
 - [ ] Make the GHCR package `keepeeassistant` public (or log the server in to ghcr.io)
 - [ ] Check that the healthcheck accepts `/admin/login/` and the site answers through
       Cloudflare
-- [ ] Copy the cleaned local database to the server's data folder. The data is only in
-      the local `db.sqlite3`. Stop the dev server first, so nothing is left in
-      `db.sqlite3-wal`, and copy `media/` too if it has bills. The container runs as
-      uid 1000, so the files must be its own.
+- [ ] Move the data into PostgreSQL: step 1a, plan Task 8
 - [ ] Create or check the admin account:
       `docker exec -it keepeeassistant python manage.py createsuperuser`
 
@@ -74,6 +93,15 @@ from testing go on GitHub.
 - [x] 6. Print check and `app.css` clean-up (also: `docs/DESIGN.md` §8 clean-up, the
   danger red and checkbox contrast). Plan: `docs/superpowers/plans/2026-11-18-ui-area-6-cleanup.md`
 
+### 3b. Calm theme: done
+
+A white header, red only as an accent, PT Sans fonts, quiet cards, tables and camp
+tabs, a beige band on the home page, and a crossfade between pages (D23, D24). Also
+fixed step 3a's grey headings with a size class.
+
+- Design: `docs/superpowers/specs/2026-12-01-calm-theme-design.md`
+- Plan: `docs/superpowers/plans/2026-12-01-calm-theme.md`
+
 ### 3a. UI fixes from the move: to brainstorm
 
 Parked during the UI move's reviews (areas 1–5):
@@ -90,10 +118,6 @@ Parked during the UI move's reviews (areas 1–5):
 - Buttons and fields are 38px high (Bootstrap's default), under the 44px tap target in
   `docs/ui-guidelines.md`, on the pages used on a phone.
 - The runbook shows very small scaled amounts as "0,0 kg" (rounding, not UI).
-- Headings with a size class (`<h2 class="h4">`, card headers' `h2.h5`) render in
-  Bootstrap's grey, not navy: Bootstrap's `.h1`–`.h6` colour beats the element rule.
-  Setting `--bs-heading-color` to navy fixes it, and changes the look of every card
-  header.
 
 ### 4. Going public: to brainstorm
 
