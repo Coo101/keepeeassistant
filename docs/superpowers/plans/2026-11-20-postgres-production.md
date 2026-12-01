@@ -297,20 +297,20 @@ Each item says what has to exist and how to check it. It goes in the same playbo
 run as roadmap step 2's proxy settings, and must be live before `dev` is merged into
 `main`: the app refuses to start without `POSTGRES_HOST`.
 
-- [ ] **Postgres image with pgBackRest** in `hetzner-prod/`: `FROM postgres:18`,
+- [x] **Postgres image with pgBackRest** in `hetzner-prod/`: `FROM postgres:18`,
   `apt-get install -y --no-install-recommends pgbackrest` (the image already has the
   PostgreSQL apt repository), plus `/etc/pgbackrest/pgbackrest.conf`. Check: `docker
   run --rm <image> pgbackrest version`.
-- [ ] **pgbackrest.conf:** `[global]` `repo1-path=/var/lib/pgbackrest`,
+- [x] **pgbackrest.conf:** `[global]` `repo1-path=/var/lib/pgbackrest`,
   `repo1-retention-full=2`, `repo1-cipher-type=aes-256-cbc`,
   `log-level-console=info`; `[keepee]` `pg1-path=` the image's `PGDATA`
   (`/var/lib/postgresql/18/docker`). The cipher passphrase comes from
   `PGBACKREST_REPO1_CIPHER_PASS` in the `db` container's environment, stored in
   Ansible Vault and in your password manager.
-- [ ] **Server `.env`:** generated `POSTGRES_PASSWORD` (Vault), `POSTGRES_DB=keepee`,
+- [x] **Server `.env`:** generated `POSTGRES_PASSWORD` (Vault), `POSTGRES_DB=keepee`,
   `POSTGRES_USER=keepee`, `PGBACKREST_REPO1_CIPHER_PASS` (Vault). `POSTGRES_HOST: db`
   goes in the `web` service's `environment:`.
-- [ ] **Compose `db` service:** the image above, no published port, only on the
+- [x] **Compose `db` service:** the image above, no published port, only on the
   app's private network, volume at `/var/lib/postgresql`, the pgBackRest folder
   bind-mounted at `/var/lib/pgbackrest` (owned by the image's `postgres` user, uid
   999), `command: postgres -c archive_mode=on -c "archive_command=pgbackrest
@@ -318,10 +318,10 @@ run as roadmap step 2's proxy settings, and must be live before `dev` is merged 
   healthcheck; `web` waits for it healthy. No `LANG`/`POSTGRES_INITDB_ARGS`.
   Check: `docker compose exec db psql -U keepee -d keepee -tc "SELECT datcollate
   FROM pg_database WHERE datname='keepee'"` → `en_US.utf8`.
-- [ ] **Stanza:** after the first start, `docker compose exec -u postgres db
+- [x] **Stanza:** after the first start, `docker compose exec -u postgres db
   pgbackrest --stanza=keepee stanza-create`, then `... check`. Check: `check` ends
   without errors.
-- [ ] **Backup timers** on the host: full on Sundays, incremental the other nights
+- [x] **Backup timers** on the host: full on Sundays, incremental the other nights
   (`docker compose exec -T -u postgres db pgbackrest --stanza=keepee --type=full|incr
   backup`). Check: run both once by hand; `pgbackrest --stanza=keepee info` lists a
   full and an incremental backup and a WAL range.
