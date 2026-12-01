@@ -20,8 +20,12 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY . .
 
 # collectstatic needs a key but never signs anything; the real key comes from
-# the environment at runtime. This throwaway value stays in the build step.
+# the environment at runtime. It also needs the POSTGRES_* names to pass the
+# production database check, but settings never connect at import. These
+# throwaway values stay in the build step.
 RUN DJANGO_SECRET_KEY=build-time-only-not-a-secret \
+    POSTGRES_HOST=build-time-unused POSTGRES_DB=unused POSTGRES_USER=unused \
+    POSTGRES_PASSWORD=unused \
     python manage.py collectstatic --noinput
 
 # Not root: a break-in stays limited to the app and its data.

@@ -6,8 +6,11 @@ How the app is run, deployed, secured and backed up. Not tied to a camp stage.
 
 ## Data
 
-- The SQLite database and uploaded bills live on one volume (`/data`, set by
-  `DJANGO_DATA_DIR`).
+- Production and CI run on **PostgreSQL 18** (the official Debian image, collation
+  `en_US.utf8`), in its own container and volume (D22). Local development (PyCharm,
+  the throwaway servers, the test suite) runs on SQLite in WAL mode.
+- Uploaded bills live on the data volume (`/data`, set by `DJANGO_DATA_DIR`), which
+  also holds the SQLite file in local development.
 - **RateLimitHit** (failed logins and reset mails) is described in
   [accounts](accounts.md).
 
@@ -25,7 +28,7 @@ How the app is run, deployed, secured and backed up. Not tied to a camp stage.
 ### CI/CD
 
 - GitHub Actions (`.github/workflows/ci-cd.yml`). Every push and PR runs ruff, black,
-  Django checks and pytest. A push to `main` also builds the `linux/arm64` image on an
+  Django checks and pytest, on a PostgreSQL 18 service container. A push to `main` also builds the `linux/arm64` image on an
   ARM runner, checks that it renders a PDF, pushes it to GHCR as `:<sha>` and `:latest`,
   and deploys it to the production server (environment `hetzner-prod`).
 - The deploy is one SSH call, `deploy@<host> <sha>`. On the server that key is forced
@@ -35,14 +38,28 @@ How the app is run, deployed, secured and backed up. Not tied to a camp stage.
 
 ### Containers
 
-- `docker-compose.yml`: `web` (gunicorn) with the data volume. Migrations run at
+- `docker-compose.yml`: `db` (PostgreSQL 18, volume `pgdata`, a `pg_isready`
+  healthcheck) and `web` (gunicorn, the data volume for uploads), which waits for `db`
+  to be healthy. Only compose sets `POSTGRES_HOST`; `POSTGRES_DB`, `POSTGRES_USER` and
+  `POSTGRES_PASSWORD` come from `.env` and feed both containers. Migrations run at
   start.
+- Start-up guard: with debug off, the app refuses to start without `POSTGRES_HOST`,
+  and with `POSTGRES_HOST` set it names any missing credential. It never falls back to
+  SQLite in production.
 - The container runs as a non-root user (uid 1000).
 
 ### Data and backups
 
-- Back up the data volume with `sqlite3 .backup`, or with the app stopped. The volume
-  also holds the bills.
+- On the server, pgBackRest backs up PostgreSQL with WAL archiving (full on Sundays,
+  incremental the other nights, encrypted). A homelab machine pulls the backup
+  repository and the uploads every day over a read-only account into snapshotted
+  storage, and alerts when the newest backup is more than two days old. A restore is
+  tested by comparing `count_rows` before and after. The setup lives in the homelab
+  repo, not here.
+- Moving data between databases: `dumpdata --natural-foreign --natural-primary` (without
+  content types, permissions, sessions and rate-limit counters), `loaddata`, and
+  `count_rows` on both sides compared with `diff`. The roadmap's PostgreSQL step has
+  the exact commands.
 
 ### Network
 
@@ -65,7 +82,8 @@ How the app is run, deployed, secured and backed up. Not tied to a camp stage.
 ### Commands
 
 - `migrate`, `createsuperuser`, `seed_demo` (dev only), `import_kamp_recipes` (the
-  recipe library), `create_example_camp`.
+  recipe library), `create_example_camp`, `count_rows` (rows per model as sorted JSON,
+  to check a data move).
 
 ### Settings
 
@@ -77,7 +95,8 @@ None yet.
 
 ## Decisions
 
-- SQLite and WAL mode: D9 in [SPEC](../SPEC.md).
+- PostgreSQL in production and CI, SQLite for local development: D22 in
+  [SPEC](../SPEC.md) (replaces D9).
 
 ## Planned
 

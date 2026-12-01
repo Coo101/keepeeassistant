@@ -4,6 +4,9 @@ import os
 import tempfile
 
 os.environ["DJANGO_SECRET_KEY"] = "test-only-not-a-secret"
+# Debug mode unless the caller says otherwise, so the suite runs on SQLite without a
+# .env, and on PostgreSQL wherever POSTGRES_HOST is set (CI).
+os.environ.setdefault("DJANGO_DEBUG", "1")
 
 from config.settings import *  # noqa: E402, F403
 

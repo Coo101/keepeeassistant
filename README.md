@@ -94,15 +94,17 @@ Docker Desktop; production itself is deployed by CI (see below).
 docker compose up -d --build
 ```
 
-Then open http://localhost:8010/. The SQLite database lives on the named
-volume `campdata` (mounted at `/data`), so it survives rebuilds and
-restarts. Migrations run automatically at container start, and the image
-includes the Pango libraries, so PDF export works natively.
+Then open http://localhost:8010/. The database is PostgreSQL in the `db`
+service, on the named volume `pgdata`; uploaded bills live on the volume
+`campdata` (mounted at `/data`). Both survive rebuilds and restarts.
+Migrations run automatically at container start, and the image includes the
+Pango libraries, so PDF export works natively. Outside Docker (PyCharm, the
+test suite) the app uses SQLite: only compose sets `POSTGRES_HOST`.
 
 Secrets live in a git-ignored `.env` file (loaded by both Django via
 python-dotenv and docker compose). First time: copy
-[.env.example](.env.example) to `.env`, generate a `DJANGO_SECRET_KEY`,
-and put your host's name/IP in `DJANGO_ALLOWED_HOSTS` (plus
+[.env.example](.env.example) to `.env`, generate a `DJANGO_SECRET_KEY` and a
+`POSTGRES_PASSWORD`, and put your host's name/IP in `DJANGO_ALLOWED_HOSTS` (plus
 `DJANGO_CSRF_TRUSTED_ORIGINS` when serving via a domain/proxy).
 
 `DJANGO_DEBUG` is **off** unless explicitly enabled, and without a
@@ -119,11 +121,8 @@ docker compose exec web python manage.py createsuperuser
 docker compose exec web python manage.py import_kamp_recipes   # load the recipe library
 ```
 
-Or copy an existing local database into the volume instead:
-
-```bash
-docker compose cp db.sqlite3 web:/data/db.sqlite3 && docker compose restart web
-```
+Local data moves into PostgreSQL with `dumpdata`/`loaddata`, checked with
+`manage.py count_rows`, as in the roadmap's PostgreSQL step (`docs/TODO.md`).
 
 ## Branches and deployment
 
