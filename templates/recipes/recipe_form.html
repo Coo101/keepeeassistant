@@ -31,7 +31,7 @@
   {% csrf_token %}
   {# First in the form, so Enter in a field saves instead of adding a row. #}
   <button class="visually-hidden" type="submit" tabindex="-1" aria-hidden="true">{% translate "Save recipe" %}</button>
-  <div class="card shadow-sm mb-4">
+  <div class="card mb-4">
     <div class="card-header"><h2 class="h5 mb-0">{% translate "Recipe" %}</h2></div>
     <div class="card-body">
       <div class="row g-3">
@@ -41,7 +41,7 @@
       </div>
     </div>
   </div>
-  <div class="card shadow-sm mb-4">
+  <div class="card mb-4">
     <div class="card-header d-flex justify-content-between align-items-center">
       <h2 class="h5 mb-0">{% translate "Ingredients" %}</h2>
       <button class="btn btn-sm btn-outline-primary" type="button" data-new-ingredient><i class="bi bi-plus-circle" aria-hidden="true"></i> {% translate "New ingredient" %}</button>
@@ -51,7 +51,7 @@
       {% include "recipes/_formset.html" with formset=ingredients add_url=add_ingredient_url add_label=add_ingredient %}
     </div>
   </div>
-  <div class="card shadow-sm mb-4">
+  <div class="card mb-4">
     <div class="card-header"><h2 class="h5 mb-0">{% translate "Steps" %}</h2></div>
     <div class="card-body">
       {% url "recipe_formset_row" "steps" as add_step_url %}{% translate "Add step" as add_step %}

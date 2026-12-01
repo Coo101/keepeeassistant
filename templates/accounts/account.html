@@ -8,7 +8,7 @@
 
 <div class="row g-4">
   <div class="col-lg-6">
-    <div class="card shadow-sm">
+    <div class="card">
       <div class="card-header"><h2 class="h5 mb-0">{% translate "Your Chiros" %}</h2></div>
       {% if chiros %}
       <ul class="list-group list-group-flush">
@@ -22,7 +22,7 @@
       {% endif %}
     </div>
 
-    <div class="card shadow-sm mt-4">
+    <div class="card mt-4">
       <div class="card-header"><h2 class="h5 mb-0">{% translate "Password" %}</h2></div>
       <div class="card-body">
         <a class="btn btn-outline-primary" href="{% url 'password_change' %}"><i class="bi bi-key" aria-hidden="true"></i> {% translate "Change password" %}</a>
@@ -35,7 +35,7 @@
     {% if not user.email %}<div class="alert alert-warning"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {% translate "Add an email address, or you can't reset your password when you forget it." %}</div>{% endif %}
     <form method="post">
       {% csrf_token %}
-      <div class="card shadow-sm">
+      <div class="card">
         <div class="card-header"><h2 class="h5 mb-0">{% translate "Your details" %}</h2></div>
         <div class="card-body">
           {% for field in form %}{% if field.is_hidden %}{{ field }}{% else %}{{ field|as_crispy_field }}{% endif %}{% endfor %}

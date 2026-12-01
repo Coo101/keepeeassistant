@@ -6,7 +6,7 @@
 {% if has_chiro %}{% url 'camp_create' as create_url %}{% endif %}
 {% include "components/page_header.html" with title=page_title action_url=create_url action_label=new_label action_icon="plus-lg" %}
 {% if camps %}
-<div class="card shadow-sm mb-4">
+<div class="card mb-4">
   <div class="table-responsive position-relative">
     <table class="table table-hover align-middle mb-0">
       <thead>
