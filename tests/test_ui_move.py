@@ -617,4 +617,4 @@ def test_home_has_a_feature_band() -> None:
 def test_other_pages_have_no_band() -> None:
     html = account_client().get(reverse("camp_list")).content.decode()
     assert 'class="band' not in html
-    assert '<main class="py-4">\n  <div class="container">' in html
+    assert re.search(r'<main class="[^"]*">\s*<div class="container">', html)

@@ -213,3 +213,16 @@ def test_page_transitions_respect_reduced_motion() -> None:
     assert "@view-transition { navigation: auto; }" in motion.group(1)
     assert "animation-duration: 180ms" in motion.group(1)
     assert re.search(r"\.site-header \{[^}]*view-transition-name: site-header;", css)
+
+
+def test_footer_sits_at_the_bottom_of_short_pages() -> None:
+    """The body is a full-height column and main grows, so the footer ends at the
+    bottom of the window on short pages and after the content on long ones."""
+    html = Client().get(reverse("home")).content.decode()
+    body = re.search(r"<body[^>]*>", html).group(0)
+    for name in ("d-flex", "flex-column", "min-vh-100"):
+        assert name in body
+    assert "flex-fill" in re.search(r"<main[^>]*>", html).group(0)
+    footer = re.search(r"<footer[^>]*>", html).group(0)
+    assert "mt-auto" in footer
+    assert "fixed-bottom" not in footer
