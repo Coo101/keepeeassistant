@@ -51,6 +51,7 @@ class IngredientCategory:
     MEAT = "meat"
     BAKERY = "bakery"
     DRY_GOODS = "dry_goods"
+    DRINKS = "drinks"
     OTHER = "other"
 
     CHOICES = [
@@ -59,6 +60,7 @@ class IngredientCategory:
         (MEAT, _("Meat")),
         (BAKERY, _("Bakery")),
         (DRY_GOODS, _("Dry goods")),
+        (DRINKS, _("Drinks")),
         (OTHER, _("Other")),
     ]
 

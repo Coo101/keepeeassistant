@@ -593,6 +593,10 @@ msgid "Dry goods"
 msgstr "Droge voeding"
 
 #: core/constants.py
+msgid "Drinks"
+msgstr "Dranken"
+
+#: core/constants.py
 msgid "Other"
 msgstr "Andere"
 
