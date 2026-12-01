@@ -18,7 +18,7 @@
   <div class="{% if ingredient %}col-lg-7{% else %}col-12{% endif %}">
     <form method="post">
       {% csrf_token %}
-      <div class="card shadow-sm">
+      <div class="card">
         <div class="card-header"><h2 class="h5 mb-0">{% translate "Ingredient" %}</h2></div>
         <div class="card-body">
           <div class="row g-3">
@@ -39,7 +39,7 @@
   </div>
   {% if ingredient %}
   <div class="col-lg-5">
-    <div class="card shadow-sm">
+    <div class="card">
       <div class="card-header"><h2 class="h5 mb-0">{% translate "Price history" %}</h2></div>
       {% if prices %}
       <div class="table-responsive">

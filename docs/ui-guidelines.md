@@ -34,10 +34,10 @@ templates/
   <app>/_thing.html       # fragments used by one app
 ```
 
-- Every page extends `base.html` and fills `{% block title %}` and `{% block content %}`.
+- Every page extends `base.html` and fills `{% block title %}` and `{% block content %}`. Public pages may add full-width sections in `{% block bands %}` (`docs/DESIGN.md` §7); working screens don't.
 - The title names the page, then the camp or the app: `{{ camp.name }} — {% translate "Bills" %}` or `{% translate "Camps" %} — {% translate "Camp Meal Planner" %}`.
 - The app's name is always translated, never typed as plain text: **Camp Meal Planner** in English, **Kamp Maaltijd Planner** in Dutch.
-- Every full page starts with the page header: one `h1`, optional meta line, the red rule (`docs/DESIGN.md` §5.2).
+- Every full page starts with the page header: one `h1`, optional meta line, the red rule (`docs/DESIGN.md` §5.3).
 - Anything returned by an HTMX request is a fragment (`partials/` or `<app>/_thing.html`) and never extends `base.html`.
 - Reuse `components/` before writing new markup. If the same markup appears twice, make it a component.
 
@@ -45,9 +45,11 @@ templates/
 
 Follow `docs/DESIGN.md` and its review checklist. In short:
 
-- Bootstrap themed with the Chiro movement colours, light mode only (`data-bs-theme="light"`).
+- Bootstrap themed with the Chiro movement colours, calm: a white header, a near-white page, white cards with a hairline and no shadow (D23). Light mode only (`data-bs-theme="light"`).
 - One accent: Bootstrap `primary`, which is **Chiro navy**. `success` / `warning` / `danger` only for their meaning (done, attention, destructive/error).
-- **Chiro red** is the brand colour: the navbar and the red rule under each page title. Never on buttons, links, badges or text.
+- **Chiro red** is the brand accent, in three places only: the brand icon in the header, the red rule under each page title and the active camp tab's underline. Never a background, and never on buttons, links, badges or text.
+- Fonts: PT Sans for text, PT Sans Narrow for headings, vendored in `static/vendor/pt-sans/`. Don't add other fonts.
+- Page changes crossfade through the browser's own page transitions (CSS only, D24). Don't add `hx-boost` or JavaScript navigation for this.
 - No gradients, no decorative images, no Chiro logo.
 - Icons accompany text labels; icon-only buttons need `aria-label` and a tooltip.
 - Spacing with Bootstrap utilities (`gap-*`, `mb-3`, `p-3`); don't invent margins in CSS.

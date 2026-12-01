@@ -122,13 +122,13 @@ actions; every HTMX action also works as a normal link or form post. Planning
 screens are designed for a PC and checked on a phone; kitchen screens for a phone or
 tablet (D19). Kitchen screens optimise for reading and tapping, planning screens for
 overview and data entry. Light mode only, labelled inputs, WCAG AA contrast. The Chiro movement
-colours, no Chiro logo. Status: `base.html` and the theme are on Bootstrap; the pages
-move over one area at a time (roadmap in `docs/TODO.md`).
+colours used calmly, PT Sans fonts, no Chiro logo (D17, D23); page changes crossfade
+(D24). Every page is on Bootstrap and the theme.
 
 ## Decisions for every area
 
 Numbered decisions keep their number wherever they live; area decisions are in the
-area files. New ones continue from D20.
+area files. New ones continue from D25 (D22 is the PostgreSQL design's).
 
 - **D6**: The spec stays Markdown; overviews, runbook, recipes, shopping lists and
   the financial report export to **PDF**.
@@ -149,6 +149,13 @@ area files. New ones continue from D20.
 - **D20** (2026-11-17): **The shopping page's trip lists work equally on a phone and
   a PC**, an exception to D19, because they're read at the Collect&Go pickup. The day
   picker, the warnings, the budget and the stock pages stay PC-first.
+- **D23** (2026-12-01): **A calm Chiro theme.** A white header, red only as an accent
+  (brand icon, title rule, active camp tab), PT Sans and PT Sans Narrow vendored, soft
+  navy-grey text on a near-white page, per `docs/DESIGN.md` v2. It adds to D17, which
+  stays: Chiro colours, not the Chiro logo.
+- **D24** (2026-12-01): **Smooth page changes with the browser's own page
+  transitions**, CSS only. No `hx-boost` or single-page navigation; every link and form
+  stays a normal page load.
 
 ## Index
 

@@ -20,7 +20,7 @@
 <form method="post">
   {% csrf_token %}
   {% for title, fields in form.sections %}
-  <div class="card shadow-sm mb-4">
+  <div class="card mb-4">
     <div class="card-header"><h2 class="h5 mb-0">{{ title }}</h2></div>
     <div class="card-body">
       <div class="row g-3">
@@ -40,7 +40,7 @@
 {% if camp.pk %}
 <div class="row g-3 mt-4">
   <div class="col-lg-6">
-    <div class="card shadow-sm h-100">
+    <div class="card h-100">
       <div class="card-header"><h2 class="h5 mb-0">{% translate "Kitchen utilities" %}</h2></div>
       <div class="card-body">
         <p>{% blocktranslate trimmed with chiro=camp.chiro.name %}
@@ -51,7 +51,7 @@
     </div>
   </div>
   <div class="col-lg-6">
-    <div class="card shadow-sm h-100">
+    <div class="card h-100">
       <div class="card-header"><h2 class="h5 mb-0">{% translate "Archive" %}</h2></div>
       <div class="card-body">
         <p>{% translate "Archived camps stay available, under the camp list." %}</p>

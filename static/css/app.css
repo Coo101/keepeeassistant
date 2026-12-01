@@ -1,19 +1,93 @@
 /* Camp Meal Planner: the Chiro theme on top of Bootstrap 5.3 (docs/DESIGN.md §8),
    plus the few rules Bootstrap's utilities can't express. */
 
+/* ---------- Fonts: PT Sans and PT Sans Narrow, vendored (static/vendor/README.md) ---------- */
+
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/pt-sans/pt-sans-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/pt-sans/pt-sans-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "PT Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/pt-sans/pt-sans-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "PT Sans";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../vendor/pt-sans/pt-sans-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/pt-sans/pt-sans-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "PT Sans";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/pt-sans/pt-sans-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "PT Sans Narrow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/pt-sans/pt-sans-narrow-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "PT Sans Narrow";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../vendor/pt-sans/pt-sans-narrow-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* ---------- Theme: the calm Chiro colours (docs/DESIGN.md §3) ---------- */
+
 :root {
+  /* The movement colours: red only as an accent, navy for actions, beige to group. */
   --chiro-red: #E1143C;
-  --chiro-red-dark: #BF1133;
   --chiro-navy: #00124D;
   --chiro-navy-hover: #263668;
   --chiro-navy-soft: #EBECF1;
   --chiro-sand: #E4D096;
-  --chiro-sand-soft: #F7F1E0;
-  --chiro-sand-faint: #FBF8EF;
+  --chiro-sand-soft: #F4ECD2;
+  --chiro-paper: #FBF8F0;
+  /* Neutrals: a warm near-white page, white surfaces, hairlines, navy-grey text. */
+  --page: #F7F7F5;
+  --surface: #FFFFFF;
+  --line: #E8E8E4;
+  --text: #1F2A44;
+  --muted: #4A5470;
 
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-heading: "Myriad Pro Condensed", "Myriad Pro", "Arial Narrow", "Roboto Condensed",
-    "sans-serif-condensed", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "PT Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-heading: "PT Sans Narrow", "Arial Narrow", "Roboto Condensed", var(--font-body);
 
   --bs-primary: var(--chiro-navy);
   --bs-primary-rgb: 0, 18, 77;
@@ -25,17 +99,30 @@
   --bs-link-hover-color: var(--chiro-navy-hover);
   --bs-link-hover-color-rgb: 38, 54, 104;
   --bs-focus-ring-color: rgba(0, 18, 77, 0.25);
-  --bs-body-bg: var(--chiro-sand-faint);
+  --bs-body-bg: var(--page);
+  --bs-body-color: var(--text);
   --bs-body-font-family: var(--font-body);
-  /* Darker than Bootstrap's #6c757d, which drops under 4.5:1 on the sand tints. */
-  --bs-secondary-color: #5c636a;
-  /* Bootstrap's red-600: Bootstrap's own #dc3545 is 4.3:1 on sand-faint, under AA.
+  --bs-heading-color: var(--chiro-navy);
+  /* 7:1 on the page, 6.4:1 on sand-soft. */
+  --bs-secondary-color: var(--muted);
+  /* Bootstrap's red-600: Bootstrap's own #dc3545 is under AA on the tinted backgrounds.
      The subtle background and text-emphasis variables are dark enough and stay. */
   --bs-danger: #B02A37;
   --bs-danger-rgb: 176, 42, 55;
   /* Field errors (invalid-feedback, is-invalid borders) have their own fixed red. */
   --bs-form-invalid-color: #B02A37;
   --bs-form-invalid-border-color: #B02A37;
+}
+
+/* The page colour from the very first paint, so a page change never flashes white. */
+html { background-color: var(--page); }
+
+/* Page changes fade over instead of flashing white (D24). The header has its own
+   view-transition-name, so it stays still. Browsers without support just switch pages. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 180ms; }
 }
 
 .btn-primary {
@@ -105,23 +192,30 @@
 /* Badges fully rounded (DESIGN §6). */
 .badge { --bs-badge-border-radius: var(--bs-border-radius-pill); }
 
-.navbar-chiro { background-color: var(--chiro-red); }
 .page-rule { width: 3rem; height: 3px; background: var(--chiro-red); border: 0; opacity: 1; }
 
-/* ---------- Navbar (base.html) ---------- */
+/* ---------- Header (base.html): white, a hairline, red only in the brand icon ---------- */
 
-/* Bootstrap's dark navbar dims links to 55% white: too little contrast on primary. */
-.navbar[data-bs-theme="dark"] {
-  --bs-navbar-color: #fff;
-  --bs-navbar-hover-color: #fff;
-  --bs-navbar-active-color: #fff;
+.site-header {
+  background-color: var(--surface);
+  view-transition-name: site-header;
+  border-bottom: 1px solid var(--line);
+  --bs-navbar-color: var(--muted);
+  --bs-navbar-hover-color: var(--chiro-navy);
+  --bs-navbar-active-color: var(--chiro-navy);
+  --bs-navbar-brand-color: var(--chiro-navy);
+  --bs-navbar-brand-hover-color: var(--chiro-navy);
   /* The language, account and logout links sit outside .navbar-nav. */
-  --bs-nav-link-color: #fff;
-  --bs-nav-link-hover-color: #fff;
+  --bs-nav-link-color: var(--muted);
+  --bs-nav-link-hover-color: var(--chiro-navy);
+  --bs-navbar-toggler-border-color: rgba(0, 18, 77, 0.3);
+  --bs-navbar-toggler-icon-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2300124D' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 .navbar .nav-link:hover { text-decoration: underline; }
-.navbar .nav-link[aria-current="page"] { background: var(--chiro-red-dark); border-radius: 0.5rem; }
-.navbar-brand { font-family: var(--font-heading); font-weight: 700; font-stretch: condensed; }
+/* The current page: navy and bold, so weight marks it as well as colour. */
+.navbar .nav-link[aria-current="page"] { color: var(--chiro-navy); font-weight: 700; }
+.navbar-brand { font-family: var(--font-heading); font-weight: 700; }
+.brand-icon { color: var(--chiro-red); }
 
 /* Tap targets of at least 44px (docs/ui-guidelines.md). */
 .navbar .nav-link,
@@ -132,45 +226,71 @@
   align-items: center;
 }
 
-/* ---------- Headings: the condensed Chiro font, in navy ---------- */
+/* ---------- Headings: PT Sans Narrow, in navy ---------- */
 
 h1, h2, h3 {
   font-family: var(--font-heading);
   font-weight: 700;
-  font-stretch: condensed;
   color: var(--chiro-navy);
 }
-h1 { font-size: 1.75rem; letter-spacing: -0.01em; }
-@media (min-width: 992px) { h1 { font-size: 2rem; } }
+h1 { font-size: 2rem; letter-spacing: -0.01em; }
+@media (min-width: 992px) { h1 { font-size: 2.25rem; } }
 h2 { font-size: 1.375rem; }
 h3 { font-size: 1.125rem; }
 
-/* ---------- Tables, pills and focus rings ---------- */
+/* ---------- Cards, tables, pills and focus rings ---------- */
 
-/* Bootstrap tables (DESIGN §6): sand-soft header row with navy text. */
-.table { --bs-table-hover-bg: var(--chiro-sand-faint); }
+/* Cards (DESIGN §6): white with a hairline on the page, no shadow; the header white
+   too, set off by the same hairline. */
+.card {
+  --bs-card-border-color: var(--line);
+  --bs-card-cap-bg: var(--surface);
+  /* .card-title headings (h2.h5) take this, not --bs-heading-color. */
+  --bs-card-title-color: var(--chiro-navy);
+}
+
+/* Tables (DESIGN §6): a paper header row with small muted labels, hairline rows. */
+.table {
+  --bs-table-hover-bg: var(--chiro-paper);
+  --bs-table-border-color: var(--line);
+}
 .table > thead > tr > th {
-  --bs-table-bg: var(--chiro-sand-soft);
-  --bs-table-color: var(--chiro-navy);
+  --bs-table-bg: var(--chiro-paper);
+  --bs-table-color: var(--muted);
+  font-size: 0.8125rem;
   font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
-/* Active pill and list item navy, not Bootstrap blue (camp nav, runbook days, the
-   help pages' list). */
+/* Active pill navy, not Bootstrap blue (the runbook's day pills). */
 .nav-pills { --bs-nav-pills-link-active-bg: var(--chiro-navy); }
-.list-group {
-  --bs-list-group-active-bg: var(--chiro-navy);
-  --bs-list-group-active-border-color: var(--chiro-navy);
+/* Camp tabs (components/camp_nav.html): muted links, the active one navy and bold
+   with a red underline, the one Chiro red in the content next to the title rule. */
+.nav-underline {
+  --bs-nav-link-color: var(--muted);
+  --bs-nav-link-hover-color: var(--chiro-navy);
+  --bs-nav-underline-link-active-color: var(--chiro-navy);
 }
+.nav-underline .nav-link.active { color: var(--chiro-navy); border-bottom-color: var(--chiro-red); }
+/* The current item in a list group (the help pages' menu): soft navy and bold, not a
+   solid navy block. */
+.list-group {
+  --bs-list-group-border-color: var(--line);
+  --bs-list-group-active-bg: var(--chiro-navy-soft);
+  --bs-list-group-active-color: var(--chiro-navy);
+  --bs-list-group-active-border-color: var(--line);
+}
+.list-group-item.active { font-weight: 700; }
 
-/* Focus rings (DESIGN §6): navy, red on danger buttons, white on the red navbar. */
+/* Focus rings (DESIGN §6): navy everywhere, red on danger buttons. */
 .btn:focus-visible { outline: 0; box-shadow: 0 0 0 0.25rem rgba(0, 18, 77, 0.25); }
 .btn-danger:focus-visible,
 .btn-outline-danger:focus-visible { box-shadow: 0 0 0 0.25rem rgba(176, 42, 55, 0.25); }
 main a:focus-visible { outline: 2px solid var(--chiro-navy); outline-offset: 2px; }
 .navbar .nav-link:focus-visible,
 .navbar-brand:focus-visible,
-.navbar-toggler:focus { outline: 0; box-shadow: 0 0 0 0.25rem rgba(255, 255, 255, 0.6); }
+.navbar-toggler:focus { outline: 0; box-shadow: 0 0 0 0.25rem rgba(0, 18, 77, 0.25); }
 
 /* Bootstrap 5.3 doesn't style <dialog> (the new-ingredient dialog). */
 dialog { border: 1px solid var(--bs-border-color); border-radius: var(--bs-border-radius-lg); width: min(32rem, calc(100vw - 2rem)); box-sizing: border-box; }
@@ -219,8 +339,14 @@ dialog::backdrop { background: rgb(0 0 0 / 0.4); }
 .prose h2 { margin-top: 1.75rem; }
 .prose table { border-collapse: collapse; margin-bottom: 1rem; background: #fff; }
 .prose th,
-.prose td { border: 1px solid var(--bs-border-color); padding: 0.5rem 0.7rem; vertical-align: top; }
-.prose thead th { background: var(--chiro-sand-soft); color: var(--chiro-navy); font-weight: 600; }
+.prose td { border: 1px solid var(--line); padding: 0.5rem 0.7rem; vertical-align: top; }
+.prose thead th { background: var(--chiro-paper); color: var(--muted); font-weight: 600; }
+
+/* Public pages (DESIGN §7): full-width bands from base.html's bands block, and the
+   home page's larger title. Working screens don't use them. */
+.band { padding-block: 2.5rem; }
+.band-sand { background-color: var(--chiro-sand-soft); }
+@media (min-width: 992px) { .home-title { font-size: 2.5rem; } }
 
 /* Runbook days stay clear of the sticky day pills when jumped to. */
 .runbook-day { scroll-margin-top: 4rem; }
@@ -237,13 +363,14 @@ dialog::backdrop { background: rgb(0 0 0 / 0.4); }
   .print-columns { flex-wrap: nowrap; }
   .print-columns > [class*="col-"] { flex: 1 1 0; width: auto; }
   body { background: white; }
-  main { padding: 0; max-width: none; }
+  main { padding: 0; }
+  main > .container { max-width: none; }
   .card { box-shadow: none; }
 }
 
 /* ---------- Bill review: a wide table, with the matching columns first ---------- */
 
-main:has(.bill-review) { max-width: none; }
+main:has(.bill-review) > .container { max-width: none; }
 .bill-lines { table-layout: fixed; }
 .bill-lines th, .bill-lines td { padding: 0.3rem 0.4rem; }
 /* The header stays in view while scrolling through a long bill. */

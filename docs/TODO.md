@@ -74,6 +74,15 @@ from testing go on GitHub.
 - [x] 6. Print check and `app.css` clean-up (also: `docs/DESIGN.md` §8 clean-up, the
   danger red and checkbox contrast). Plan: `docs/superpowers/plans/2026-11-18-ui-area-6-cleanup.md`
 
+### 3b. Calm theme: done
+
+A white header, red only as an accent, PT Sans fonts, quiet cards, tables and camp
+tabs, a beige band on the home page, and a crossfade between pages (D23, D24). Also
+fixed step 3a's grey headings with a size class.
+
+- Design: `docs/superpowers/specs/2026-12-01-calm-theme-design.md`
+- Plan: `docs/superpowers/plans/2026-12-01-calm-theme.md`
+
 ### 3a. UI fixes from the move: to brainstorm
 
 Parked during the UI move's reviews (areas 1–5):
@@ -90,10 +99,6 @@ Parked during the UI move's reviews (areas 1–5):
 - Buttons and fields are 38px high (Bootstrap's default), under the 44px tap target in
   `docs/ui-guidelines.md`, on the pages used on a phone.
 - The runbook shows very small scaled amounts as "0,0 kg" (rounding, not UI).
-- Headings with a size class (`<h2 class="h4">`, card headers' `h2.h5`) render in
-  Bootstrap's grey, not navy: Bootstrap's `.h1`–`.h6` colour beats the element rule.
-  Setting `--bs-heading-color` to navy fixes it, and changes the look of every card
-  header.
 
 ### 4. Going public: to brainstorm
 
