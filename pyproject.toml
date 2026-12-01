@@ -23,6 +23,8 @@ dev = [
     "pytest-django==4.14.0",
     "ruff==0.17.3",
     "black==26.10.1",
+    "python-gettext==5.0",
+    "ty==0.0.106",
 ]
 
 [tool.pytest.ini_options]
