@@ -46,7 +46,7 @@ base: {{ children }} children + {{ teens }} teens = {{ portions }} portions
     {% include "recipes/_recipe_ingredients.html" %}
   </div>
   <div class="col-lg-7">
-    <div class="card shadow-sm">
+    <div class="card">
       <div class="card-header"><h2 class="h5 mb-0">{% translate "Steps" %}</h2></div>
       <div class="card-body">
         {% if recipe.steps.all %}
@@ -64,13 +64,13 @@ base: {{ children }} children + {{ teens }} teens = {{ portions }} portions
 </div>
 
 {% if recipe.notes %}
-<div class="card shadow-sm mb-4">
+<div class="card mb-4">
   <div class="card-header"><h2 class="h5 mb-0">{% translate "Notes" %}</h2></div>
   <div class="card-body">{{ recipe.notes|linebreaks }}</div>
 </div>
 {% endif %}
 
-<div class="card shadow-sm mb-4 d-print-none">
+<div class="card mb-4 d-print-none">
   <div class="card-header"><h2 class="h5 mb-0">{% translate "Save a copy" %}</h2></div>
   <div class="card-body">
     <form method="post" action="{% url 'recipe_copy' recipe.pk %}">

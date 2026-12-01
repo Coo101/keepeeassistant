@@ -10,7 +10,7 @@
 <p>{{ intro }}</p>
 <form method="post">
   {% csrf_token %}
-  <div class="card shadow-sm">
+  <div class="card">
     <div class="card-body">
       {% include "recipes/_formset.html" with formset=formset %}
     </div>
