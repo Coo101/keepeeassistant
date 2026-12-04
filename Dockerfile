@@ -38,4 +38,7 @@ VOLUME /data
 EXPOSE 8000
 
 # Migrations run at startup so the volume-backed database stays current.
-CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers ${GUNICORN_WORKERS:-3}"]
+# --no-control-socket: gunicorn (25.1+) otherwise opens a gunicornc control socket in
+# $HOME/.gunicorn, and `app` has no home, so it logs a permission error at every start.
+# Nothing uses gunicornc; Docker restarts the container instead.
+CMD ["sh", "-c", "python manage.py migrate --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers ${GUNICORN_WORKERS:-3} --no-control-socket"]

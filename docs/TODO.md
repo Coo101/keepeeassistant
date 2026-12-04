@@ -31,8 +31,8 @@ admin.
 
 ### 1a. PostgreSQL in production: building
 
-Production runs on PostgreSQL (D22); the code is on `fix/prod-postgres-db`. Then the
-server, backups and the data move, which are yours (details per item in the plan).
+Production runs on PostgreSQL (D22) since 2026-12-01. Left: copying the backups off
+the server and the data move, which are yours (details per item in the plan).
 
 - Design: `docs/superpowers/specs/2026-11-19-postgres-production-design.md`
 - Plan: `docs/superpowers/plans/2026-11-20-postgres-production.md`
@@ -42,31 +42,38 @@ server, backups and the data move, which are yours (details per item in the plan
       ID, the main pages render. No rows needed fixing. On Windows, run `dumpdata`
       with `PYTHONUTF8=1` (otherwise "≈" in a recipe breaks the export), and use
       `POSTGRES_HOST=127.0.0.1` rather than `localhost` (which waits for IPv6 first)
-- [ ] Server and backups, with Ansible in the homelab repo, in the same playbook run as
-      step 2's proxy settings (plan Task 7): the Postgres image with pgBackRest, the
-      server `.env`, the `db` service, the stanza, backup timers, the read-only backup
-      user, the daily pull, a restore test. Live before `dev` is merged into `main`:
-      the app refuses to start without `POSTGRES_HOST`.
+- [x] Server, with Ansible in the homelab repo, in the same playbook run as step 2's
+      proxy settings (plan Task 7, 2026-12-01): the Postgres image with pgBackRest, the
+      server `.env`, the `db` service, the stanza, backup timers. A full and an
+      incremental backup ran by hand. The code reached `main` before the server was
+      ready, so the site was down for about an hour (the app refuses to start without
+      `POSTGRES_HOST`): change the server first, then merge into `main`
+- [ ] Backups off the server (plan Task 7, the rest): the read-only backup user, the
+      daily pull to the homelab with a staleness alert, and the restore test after
+      Task 8. Until then the backups sit on the same volume as the data
+- [ ] Save the pgBackRest passphrase (Ansible Vault in the homelab repo) in the
+      password manager: without it the backups can't be restored
 - [ ] Move the data into production after step 1 (plan Task 8): `dumpdata`,
       `loaddata`, `count_rows` on both sides, `media/`, a first full backup.
 
-### 2. First deploy to the production server: to do (manual)
+### 2. First deploy to the production server: building (manual)
 
 Production moved from the homelab (Gitea) to GitHub and a Hetzner server. The server
 side (compose, `.env`, Caddy, `deploy-app`) is in the homelab repo, `hetzner-prod/`.
 
 - [x] Set the `hetzner-prod` environment secrets: `KEEPEE_DEPLOY_KEY`,
       `DEPLOY_KNOWN_HOSTS`, `DEPLOY_HOST`; limit the environment to `main` (2026-11-17)
-- [ ] Set the proxy settings on the server: run `playbooks/hetzner_prod.yml` in the
+- [x] Set the proxy settings on the server: run `playbooks/hetzner_prod.yml` in the
       homelab repo, which writes the `.env` (`DJANGO_SECURE_COOKIES`,
       `DJANGO_BEHIND_TLS_PROXY`, `DJANGO_CLIENT_IP_HEADER=HTTP_X_REAL_IP`) and the
       Caddyfile (trusts `CF-Connecting-IP` only from Cloudflare, sets `X-Real-IP`).
-      Same playbook run as step 1a's server items
-- [ ] Create `main` on GitHub from `dev` and merge `dev` into it: this runs the first
+      Same playbook run as step 1a's server items (2026-12-01)
+- [x] Create `main` on GitHub from `dev` and merge `dev` into it: this runs the first
       build and deploy
-- [ ] Make the GHCR package `keepeeassistant` public (or log the server in to ghcr.io)
-- [ ] Check that the healthcheck accepts `/admin/login/` and the site answers through
-      Cloudflare
+- [x] Make the GHCR package `keepeeassistant` public (or log the server in to ghcr.io):
+      the deploy job logs the server in with its token for each deploy
+- [x] Check that the healthcheck accepts `/admin/login/` and the site answers through
+      Cloudflare (2026-12-01: container healthy, 200 through Cloudflare)
 - [ ] Move the data into PostgreSQL: step 1a, plan Task 8
 - [ ] Create or check the admin account:
       `docker exec -it keepeeassistant python manage.py createsuperuser`
